@@ -1,0 +1,50 @@
+/* 1. Global Reset & Box Model */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: lightblue;
+    color: #333;
+  }
+  
+  /* 2. Fluid Layout Container */
+  .container {
+    width: 90%;          /* Uses 90% of the screen width on mobile */
+    max-width: 1100px;   /* Stops growing once it hits 1100px wide on desktop */
+    margin: 0 auto;      /* Centers the container on the screen */
+    padding: 20px;
+  }
+  
+  /* 3. Responsive Images */
+  img {
+    max-width: 100%;     /* Prevents huge images from bleeding off the screen */
+    height: auto;        /* Keeps the image aspect ratio perfect */
+  }
+  
+  /* 4. Responsive Grid/Flexbox Layout */
+  .row {
+    display: flex;
+    flex-wrap: wrap;     /* Allows items to drop to the next line on small screens */
+    gap: 20px;
+  }
+  
+  .column {
+    flex: 1;             /* Shares space equally on desktop */
+    min-width: 250px;    /* If a screen is too small to fit 250px, it drops below */
+  }
+  
+  /* 5. 📱 Mobile Media Query (For screens 768px wide or smaller) */
+  @media (max-width: 768px) {
+    body {
+      font-size: 14px;   /* Slightly smaller text for mobile phones */
+    }
+    
+    .row {
+      flex-direction: column; /* Stacks your layout vertically on phones */
+    }
+  }
